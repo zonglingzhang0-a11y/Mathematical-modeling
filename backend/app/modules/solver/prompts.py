@@ -1,0 +1,4 @@
+"""求解模块 Prompts"""
+from ...core.prompts import CODE_GENERATION_PROMPT, CODE_VALIDATION_PROMPT
+
+__all__ = ["CODE_GENERATION_PROMPT", "CODE_VALIDATION_PROMPT"]

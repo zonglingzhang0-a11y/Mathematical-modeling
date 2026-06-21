@@ -1,0 +1,51 @@
+\documentclass[12pt]{article}
+
+% === MCM/ICM Paper Template ===
+
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+}
+
+\title{<< title >>}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+<< abstract >>
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+<% for section in sections %>
+<% if section.name == "References" %>
+\section*{References}
+<< section.content >>
+<% else %>
+\section{<< section.name >>}
+\label{sec:<< section.label >>}
+<< section.content >>
+<% endif %>
+<% endfor %>
+
+\end{document}

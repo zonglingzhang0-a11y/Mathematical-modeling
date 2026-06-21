@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{ctexart}
+
+% ========== 国赛论文模板 - 专业排版 ==========
+
+% --- 基础包 ---
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+
+% --- 页面设置 ---
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+\setlength{\parindent}{2em}
+
+% --- 超链接 ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+}
+
+% --- 图表标题 ---
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering,
+    skip=6pt,
+}
+
+% --- 页眉页脚 ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 数学建模竞赛论文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- 标题页 ---
+\title{
+    \vspace{2cm}
+    {\Huge \bfseries << title >>}\\[1cm]
+    {\large 数学建模竞赛参赛论文}
+}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\newpage
+
+% --- 摘要 ---
+\pagestyle{plain}
+\section*{摘\hspace{1em}要}
+\addcontentsline{toc}{section}{摘要}
+<< abstract >>
+
+\vspace{1cm}
+\noindent\textbf{关键词：}<< keywords or '数学建模；优化模型；线性规划' >>
+
+\newpage
+
+% --- 目录 ---
+\tableofcontents
+\newpage
+
+\pagestyle{fancy}
+
+<% for section in sections %>
+<% if section.content and section.content.strip() %>
+<% if section.name == "参考文献" %>
+\clearpage
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+<< section.content >>
+\end{thebibliography}
+<% else %>
+\section{<< section.name >>}
+\label{sec:<< section.label >>}
+<< section.content >>
+<% endif %>
+<% endif %>
+<% endfor %>
+
+\end{document}
